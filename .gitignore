@@ -1,0 +1,6 @@
+.env
+backend/.env
+credentials.json
+emails.json
+__pycache__/
+*.pyc

@@ -1,0 +1,268 @@
+:root {
+  --bg: #f4f7fb;
+  --panel-bg: #ffffff;
+  --accent: #000000;
+  --text: #1c1c28;
+  --muted: #6d6d7b;
+  --error: #d9534f;
+  --radius: 12px;
+  --shadow: 0 20px 40px -20px rgba(45, 108, 223, 0.35);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 32px 48px 16px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  padding: 0 48px 48px;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 0.95rem;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #1f50a9;
+}
+
+.helper {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.helper.small {
+  margin-top: -8px;
+  margin-bottom: 8px;
+}
+
+.oauth-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oauth-btn {
+  flex: 1 1 140px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.oauth-btn.google {
+  border-color: #db4437;
+}
+
+.oauth-btn.google:hover {
+  background: rgba(219, 68, 55, 0.1);
+}
+
+.oauth-btn.outlook {
+  border-color: #0078d4;
+}
+
+.oauth-btn.outlook:hover {
+  background: rgba(0, 120, 212, 0.1);
+}
+
+.status {
+  min-height: 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.status.success {
+  color: #2e8b57;
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.account-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(45, 108, 223, 0.05);
+  padding: 12px;
+  border-radius: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.account-label {
+  font-weight: 600;
+}
+
+.account-email {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.account-auth {
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.account-items button {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.account-items button:hover {
+  background: rgba(45, 108, 223, 0.1);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar input[type="search"] {
+  flex: 1;
+}
+
+#search-provider {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#mail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mail-item {
+  background: rgba(28, 28, 40, 0.03);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mail-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.mail-from {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.mail-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.mail-snippet {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.error {
+  color: var(--error);
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 0 24px 32px;
+  }
+
+  header {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ONE MAIL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header>
+      <h1>ONE-BOX</h1>
+      <p>Aggregate Gmail, Outlook, and Yahoo emails in one view.</p>
+    </header>
+
+    <main>
+      <section class="panel" id="account-panel">
+        <h2>Add Email Account</h2>
+        <div class="oauth-buttons">
+          <button type="button" id="connect-google" class="oauth-btn google">
+            Connect with Google
+          </button>
+          <button type="button" id="connect-outlook" class="oauth-btn outlook">
+            Connect with Outlook
+          </button>
+        </div>
+        <p class="helper small">
+          Use OAuth for Google or Outlook, or app passwords for IMAP providers like Yahoo.
+        </p>
+        <form id="account-form">
+          <label for="provider">Provider</label>
+          <select id="provider" required>
+            <option value="gmail">Gmail</option>
+            <option value="outlook">Outlook</option>
+            <option value="yahoo">Yahoo</option>
+          </select>
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="user@example.com" required />
+
+          <label for="password">App Password / Token</label>
+          <input type="password" id="password" placeholder="App-specific password" required />
+
+          <label for="label">Display Label (optional)</label>
+          <input type="text" id="label" placeholder="Work, Personal..." />
+
+          <button type="submit">Connect</button>
+          <p class="helper">Use provider app passwords or OAuth tokens. Credentials are stored in memory only.</p>
+        </form>
+
+        <div id="account-status" class="status"></div>
+
+        <div id="account-list"></div>
+      </section>
+
+      <section class="panel" id="mail-panel">
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Search emails with Gemini..." />
+          <button id="search-btn">Search</button>
+          <button id="refresh-btn">Refresh</button>
+          <span id="search-provider"></span>
+        </div>
+        <ul id="mail-list"></ul>
+      </section>
+    </main>
+
+    <template id="mail-item-template">
+      <li class="mail-item">
+        <div class="mail-meta">
+          <span class="mail-subject"></span>
+          <span class="mail-from"></span>
+        </div>
+        <div class="mail-details">
+          <span class="mail-account"></span>
+          <span class="mail-timestamp"></span>
+        </div>
+        <p class="mail-snippet"></p>
+      </li>
+    </template>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
